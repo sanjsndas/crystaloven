@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Contact · Crystal Oven Tales</title>
+  <!-- unique typography & minimal design, content-first -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (100% unique) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #fbf7f2;
+      color: #1f1c18;
+      font-family: 'Inter', sans-serif;
+      font-weight: 350;
+      line-height: 1.65;
+      padding: 0 1rem;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.8rem 0 2.5rem;
+    }
+    /* unique serif for headlines, clean spacing */
+    h1, h2, h3, h4, .hero-title, .card-title, .section-label {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* ----- color palette: warm clay & terracotta with deep charcoal (fresh) ----- */
+    :root {
+      --bg-body: #fbf7f2;
+      --bg-card: #ffffff;
+      --text-primary: #1f1c18;
+      --text-soft: #3b3530;
+      --accent-terracotta: #b55a3b;
+      --accent-clay: #9e6b4f;
+      --accent-light: #eeded3;
+      --border-light: #e2d5ca;
+      --shadow-card: 0 8px 18px -6px rgba(70, 50, 30, 0.08), 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    /* ----- navigation (clean, minimal) ----- */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0 1.2rem;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+    }
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      color: var(--accent-terracotta);
+      background: #fff1ea;
+      padding: 0.1rem 0.9rem 0.2rem;
+      border-radius: 60px;
+      display: inline-block;
+      line-height: 1.2;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 450;
+      color: var(--text-soft);
+      flex-wrap: wrap;
+    }
+    .nav-links a { border-bottom: 1px solid transparent; padding-bottom: 2px; transition: 0.2s; }
+    .nav-links a:hover { border-bottom-color: var(--accent-terracotta); color: #1f1c18; }
+    .nav-links li { list-style: none; }
+
+    /* ----- hero (content heavy, minimal image) ----- */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.2rem;
+      margin: 2rem 0 2.8rem;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: 2.9rem;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      color: #1f1c18;
+    }
+    .hero-text h1 span { color: var(--accent-terracotta); }
+    .hero-text p {
+      font-size: 1.1rem;
+      max-width: 540px;
+      color: var(--text-soft);
+      margin-bottom: 1.4rem;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      font-size: 0.95rem;
+    }
+    .hero-tags a {
+      background: var(--bg-card);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      border: 1px solid var(--border-light);
+      transition: 0.15s;
+      font-weight: 450;
+    }
+    .hero-tags a:hover { background: var(--accent-light); border-color: var(--accent-clay); }
+    .hero-image {
+      background: #e6d6cb;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ----- section headers ----- */
+    .section-label {
+      font-size: 1.6rem;
+      margin: 2.4rem 0 1.2rem;
+      border-left: 6px solid var(--accent-terracotta);
+      padding-left: 1rem;
+    }
+    .section-label small {
+      font-family: 'Inter', sans-serif;
+      font-weight: 350;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-left: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* ----- two column contact layout (content rich) ----- */
+    .two-col {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.2rem;
+      margin: 1.8rem 0;
+    }
+    .contact-block {
+      background: var(--bg-card);
+      padding: 1.8rem 2rem;
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .contact-block h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.2rem;
+    }
+    .contact-block p {
+      margin: 0.8rem 0;
+    }
+    .contact-block label {
+      font-weight: 450;
+      display: block;
+      margin: 1.2rem 0 0.3rem;
+      font-size: 0.95rem;
+    }
+    .contact-block input,
+    .contact-block textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border-light);
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      background: #fcf8f5;
+      transition: 0.15s;
+      font-size: 0.95rem;
+    }
+    .contact-block textarea {
+      border-radius: 24px;
+      resize: vertical;
+      min-height: 130px;
+    }
+    .contact-block input:focus,
+    .contact-block textarea:focus {
+      outline: none;
+      border-color: var(--accent-terracotta);
+      box-shadow: 0 0 0 3px rgba(181, 90, 59, 0.1);
+    }
+    .contact-block button {
+      background: var(--accent-terracotta);
+      border: 0;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: white;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+      margin-top: 1.2rem;
+      font-size: 1rem;
+    }
+    .contact-block button:hover { background: #9e4f35; }
+
+    /* ----- side bar (resource hub) ----- */
+    .sidebar-box {
+      background: #f3ede7;
+      padding: 1.6rem 1.8rem;
+      border-radius: 28px;
+      margin-bottom: 1.8rem;
+    }
+    .sidebar-box h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .sidebar-box ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar-box li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #ddd0c5;
+      font-weight: 420;
+    }
+    .sidebar-box li:last-child { border: 0; }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #ddd0c5;
+    }
+    .contact-detail:last-child { border: 0; }
+    .contact-detail span:first-child { font-weight: 450; min-width: 70px; }
+
+    /* newsletter */
+    .newsletter {
+      background: #1f1c18;
+      color: #f2e7df;
+      padding: 1.8rem 1.5rem;
+      border-radius: 28px;
+    }
+    .newsletter h3 { color: #fff; }
+    .newsletter input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 60px;
+      border: 0;
+      margin: 0.8rem 0;
+      font-family: 'Inter', sans-serif;
+      background: #3b3530;
+      color: #f2e7df;
+    }
+    .newsletter button {
+      background: var(--accent-terracotta);
+      border: 0;
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: white;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+    }
+    .newsletter button:hover { background: #9e4f35; }
+
+    /* ----- footer ----- */
+    .footer {
+      margin-top: 3rem;
+      padding: 2rem 0 1rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    /* responsive */
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .nav-bar { flex-direction: column; align-items: start; }
+      .hero-text h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <nav class="nav-bar">
+    <span class="logo">✦ Crystal Oven Tales</span>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </nav>
+
+  <!-- hero (contact page intro) -->
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1>Let’s <span>connect</span> <br>over a warm <span>loaf</span>.</h1>
+      <p>Have a question about a recipe? Want to share your baking triumph? Or just say hello — we’d love to hear from you. Reach out and we’ll get back to you within 24 hours.</p>
+      <div class="hero-tags">
+        <a href="#">collaboration</a>
+        <a href="#">recipe feedback</a>
+        <a href="#">press</a>
+        <a href="#">community</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23c9b3a0'/%3E%3Ctext x='30' y='160' font-family='serif' font-size='22' fill='%233d2d21'%3Econtact·us%3C/text%3E%3C/svg%3E"
+           alt="contact: oven and bread" style="object-fit:cover; width:100%; height:100%;">
+    </div>
+  </div>
+
+  <!-- contact form + sidebar -->
+  <div class="two-col">
+    <div class="contact-block">
+      <h2>Send us a message</h2>
+      <p>We’ll reply within a day — whether it’s about baking science, a recipe tweak, or just to share your sourdough story.</p>
+      <form>
+        <label for="name">Your name</label>
+        <input type="text" id="name" placeholder="e.g. Marguerite" required>
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="marguerite@example.com" required>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="Recipe question, collaboration, etc.">
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us what’s on your mind..."></textarea>
+
+        <button type="submit">Send message</button>
+      </form>
+    </div>
+    <div>
+      <div class="sidebar-box">
+        <h3>✦ connect with us</h3>
+        <div class="contact-detail"><span>email</span> hello@crystaloventales.com</div>
+        <div class="contact-detail"><span>social</span> @crystaloventales</div>
+        <div class="contact-detail"><span>phone</span> +1 (555) 283-9410</div>
+        <div class="contact-detail" style="border-bottom:0;"><span>press</span> press@crystaloventales.com</div>
+      </div>
+      <div class="sidebar-box">
+        <h3>🌿 community hub</h3>
+        <ul>
+          <li>▸ Join our baking circle</li>
+          <li>▸ Monthly sourdough swap</li>
+          <li>▸ Recipe testers wanted</li>
+          <li>▸ Newsletter archive</li>
+        </ul>
+      </div>
+      <div class="sidebar-box" style="background: #e8ddd3;">
+        <h3>❓ quick answers</h3>
+        <div style="padding:0.4rem 0; border-bottom:1px solid #ddd0c5;"><strong>Can I submit a recipe?</strong><br> Yes! We love guest contributions.</div>
+        <div style="padding:0.4rem 0; border-bottom:1px solid #ddd0c5;"><strong>Do you do collaborations?</strong><br> Absolutely — reach out via the form.</div>
+        <div style="padding:0.4rem 0; border-bottom:0;"><strong>How soon do you reply?</strong><br> Usually within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- newsletter -->
+  <div class="newsletter" style="margin: 2.2rem 0 0.5rem;">
+    <h3 style="font-family: 'Instrument Serif', serif;">join the oven community</h3>
+    <p style="color: #d6cbc3; max-width: 480px;">Weekly recipes, baking science, and seasonal menus — no spam, just quality.</p>
+    <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+      <input type="email" placeholder="your email" style="flex:1; min-width: 180px;">
+      <button>subscribe</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="footer">
+    <span>© 2026 Crystal Oven Tales · crafted with care</span>
+    <span style="display: flex; gap: 1.2rem;">
+      <a href="#">privacy</a>
+      <a href="#">contact</a>
+      <a href="#">discover</a>
+    </span>
+  </div>
+
+</div>
+</body>
+</html>

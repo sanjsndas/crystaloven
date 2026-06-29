@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Crystal Oven Tales · premium recipe blog</title>
+  <!-- unique typography & minimal design, content-first -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (100% unique) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #fbf7f2;
+      color: #1f1c18;
+      font-family: 'Inter', sans-serif;
+      font-weight: 350;
+      line-height: 1.65;
+      padding: 0 1rem;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.8rem 0 2.5rem;
+    }
+    /* unique serif for headlines, clean spacing */
+    h1, h2, h3, h4, .hero-title, .card-title, .section-label {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* ----- color palette: warm clay & terracotta with deep charcoal (fresh) ----- */
+    :root {
+      --bg-body: #fbf7f2;
+      --bg-card: #ffffff;
+      --text-primary: #1f1c18;
+      --text-soft: #3b3530;
+      --accent-terracotta: #b55a3b;
+      --accent-clay: #9e6b4f;
+      --accent-light: #eeded3;
+      --border-light: #e2d5ca;
+      --shadow-card: 0 8px 18px -6px rgba(70, 50, 30, 0.08), 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    /* ----- navigation (clean, minimal) ----- */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0 1.2rem;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+    }
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      color: var(--accent-terracotta);
+      background: #fff1ea;
+      padding: 0.1rem 0.9rem 0.2rem;
+      border-radius: 60px;
+      display: inline-block;
+      line-height: 1.2;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 450;
+      color: var(--text-soft);
+      flex-wrap: wrap;
+    }
+    .nav-links a { border-bottom: 1px solid transparent; padding-bottom: 2px; transition: 0.2s; }
+    .nav-links a:hover { border-bottom-color: var(--accent-terracotta); color: #1f1c18; }
+
+    /* ----- hero (content heavy, minimal image) ----- */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.2rem;
+      margin: 2rem 0 2.8rem;
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: 2.9rem;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      color: #1f1c18;
+    }
+    .hero-text h1 span { color: var(--accent-terracotta); }
+    .hero-text p {
+      font-size: 1.1rem;
+      max-width: 540px;
+      color: var(--text-soft);
+      margin-bottom: 1.4rem;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      font-size: 0.95rem;
+    }
+    .hero-tags a {
+      background: var(--bg-card);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      border: 1px solid var(--border-light);
+      transition: 0.15s;
+      font-weight: 450;
+    }
+    .hero-tags a:hover { background: var(--accent-light); border-color: var(--accent-clay); }
+    .hero-image {
+      background: #e6d6cb;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ----- section headers ----- */
+    .section-label {
+      font-size: 1.6rem;
+      margin: 2.4rem 0 1.2rem;
+      border-left: 6px solid var(--accent-terracotta);
+      padding-left: 1rem;
+    }
+    .section-label small {
+      font-family: 'Inter', sans-serif;
+      font-weight: 350;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-left: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* ----- card grid (unique card design) ----- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin: 1.2rem 0 2rem;
+    }
+    .card {
+      background: var(--bg-card);
+      padding: 1.6rem 1.4rem 1.8rem;
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+      transition: 0.2s ease;
+      border: 1px solid #f0e7df;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -12px rgba(60, 40, 20, 0.12); }
+    .card .card-cat {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent-terracotta);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .card .card-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+    }
+    .card .card-excerpt {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      margin: 0.5rem 0 0.8rem;
+      flex: 1;
+    }
+    .card .card-meta {
+      font-size: 0.8rem;
+      color: #6b5f56;
+      border-top: 1px dashed var(--border-light);
+      padding-top: 0.7rem;
+      margin-top: 0.2rem;
+    }
+    .card .card-img {
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+      background: #e6d2c4;
+      aspect-ratio: 16/9;
+    }
+    .card .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badge {
+      background: var(--accent-light);
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent-terracotta);
+      align-self: flex-start;
+    }
+
+    /* ----- two column article layout (content rich) ----- */
+    .two-col {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.2rem;
+      margin: 1.8rem 0;
+    }
+    .article-block {
+      background: var(--bg-card);
+      padding: 1.8rem 2rem;
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .article-block h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.2rem;
+    }
+    .article-block h3 {
+      font-size: 1.3rem;
+      margin: 1.4rem 0 0.4rem;
+      font-family: 'Instrument Serif', serif;
+    }
+    .article-block p {
+      margin: 0.8rem 0;
+    }
+    .article-block ul, .article-block ol {
+      padding-left: 1.4rem;
+      margin: 0.6rem 0 1rem;
+    }
+    .article-block li { margin-bottom: 0.25rem; }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.2rem 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #fcf8f5;
+      border-radius: 16px;
+    }
+    th, td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+    }
+    th { background: #f0e7df; font-weight: 500; }
+    .faq-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #eee5dd;
+    }
+    .faq-item strong { font-weight: 500; color: var(--accent-terracotta); }
+
+    /* ----- side bar (resource hub) ----- */
+    .sidebar-box {
+      background: #f3ede7;
+      padding: 1.6rem 1.8rem;
+      border-radius: 28px;
+      margin-bottom: 1.8rem;
+    }
+    .sidebar-box h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .sidebar-box ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar-box li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #ddd0c5;
+      font-weight: 420;
+    }
+    .sidebar-box li:last-child { border: 0; }
+    .newsletter {
+      background: #1f1c18;
+      color: #f2e7df;
+      padding: 1.8rem 1.5rem;
+      border-radius: 28px;
+    }
+    .newsletter h3 { color: #fff; }
+    .newsletter input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 60px;
+      border: 0;
+      margin: 0.8rem 0;
+      font-family: 'Inter', sans-serif;
+      background: #3b3530;
+      color: #f2e7df;
+    }
+    .newsletter button {
+      background: var(--accent-terracotta);
+      border: 0;
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: white;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+    }
+    .newsletter button:hover { background: #9e4f35; }
+
+    /* ----- footer ----- */
+    .footer {
+      margin-top: 3rem;
+      padding: 2rem 0 1rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    /* responsive */
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .two-col { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .nav-bar { flex-direction: column; align-items: start; }
+      .hero-text h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <nav class="nav-bar">
+    <span class="logo">✦ Crystal Oven Tales</span>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </nav>
+
+  <!-- hero (content rich) -->
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1>Bake with <span>intention</span>,<br>cook with <span>clarity</span>.</h1>
+      <p>Crystal Oven Tales is a recipe journal for the curious cook. We explore technique, tradition, and the science behind every dish — from sourdough to slow-braised ragù.</p>
+      <div class="hero-tags">
+        <a href="#">sourdough</a>
+        <a href="#">seasonal</a>
+        <a href="#">pastry</a>
+        <a href="#">fermentation</a>
+        <a href="#">one-pot</a>
+        <a href="#">baking science</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <!-- 1/4 images: hero -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23c9b3a0'/%3E%3Ctext x='30' y='160' font-family='serif' font-size='22' fill='%233d2d21'%3Eoven·tales%3C/text%3E%3C/svg%3E"
+           alt="hero: oven and bread" style="object-fit:cover; width:100%; height:100%;">
+    </div>
+  </div>
+
+  <!-- featured articles (cards) -->
+  <div class="section-label">featured articles <small>essential reads</small></div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-img"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='146' viewBox='0 0 260 146'%3E%3Crect width='260' height='146' fill='%23dac2b2'/%3E%3Ctext x='40' y='80' font-family='serif' fill='%233d2d21' font-size='18'%3Efeatured%3C/text%3E%3C/svg%3E" alt="featured article"></div>
+      <div class="card-cat">technique</div>
+      <div class="card-title">The hydration puzzle</div>
+      <div class="card-excerpt">How water ratios change crumb, crust, and flavor — a baker’s deep dive.</div>
+      <div class="card-meta">15 min read · 2.1k saves</div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='146' viewBox='0 0 260 146'%3E%3Crect width='260' height='146' fill='%23dac2b2'/%3E%3Ctext x='40' y='80' font-family='serif' fill='%233d2d21' font-size='18'%3Efeatured%3C/text%3E%3C/svg%3E" alt="featured article"></div>
+      <div class="card-cat">science</div>
+      <div class="card-title">Maillard & beyond</div>
+      <div class="card-excerpt">Unlock deep umami through controlled browning — from steak to bread crust.</div>
+      <div class="card-meta">12 min read · 1.4k saves</div>
+    </div>
+    <div class="card">
+      <div class="card-img"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='146' viewBox='0 0 260 146'%3E%3Crect width='260' height='146' fill='%23dac2b2'/%3E%3Ctext x='40' y='80' font-family='serif' fill='%233d2d21' font-size='18'%3Efeatured%3C/text%3E%3C/svg%3E" alt="featured article"></div>
+      <div class="card-cat">seasonal</div>
+      <div class="card-title">Winter citrus & rye</div>
+      <div class="card-excerpt">Bright, tangy, and earthy — pair winter fruits with whole-grain bakes.</div>
+      <div class="card-meta">9 min read · 980 saves</div>
+    </div>
+  </div>
+
+  <!-- beginner guides + expert resources two-col -->
+  <div class="two-col">
+    <div class="article-block">
+      <h2>Beginner’s guide to sourdough</h2>
+      <p><strong>Start with confidence.</strong> This guide covers flour selection, hydration, and the rhythm of feeding. No starter? We’ll show you how to build one from scratch.</p>
+      <ul>
+        <li><strong>Day 1–3:</strong> creating your starter</li>
+        <li><strong>Day 4–6:</strong> strengthening & feeding schedule</li>
+        <li><strong>Baking day:</strong> shaping, scoring, and steam</li>
+      </ul>
+      <p>Plus a checklist for troubleshooting common issues — dense crumb, weak rise, or over-fermentation.</p>
+      <h3>Expert tip: flour blend</h3>
+      <p>Use 80% bread flour + 20% whole wheat for a robust, flavorful loaf. Adjust hydration to 78% for open crumb.</p>
+    </div>
+    <div>
+      <div class="sidebar-box">
+        <h3>✦ expert resources</h3>
+        <ul>
+          <li>▸ Baker’s percentage calculator</li>
+          <li>▸ Fermentation timeline chart</li>
+          <li>▸ Ingredient substitution guide</li>
+          <li>▸ Oven spring & steam techniques</li>
+          <li>▸ Sourdough scoring patterns</li>
+        </ul>
+      </div>
+      <div class="sidebar-box">
+        <h3>🌿 trending topics</h3>
+        <ul>
+          <li>▸ Whole-grain baking</li>
+          <li>▸ Lamination for croissants</li>
+          <li>▸ Natural sweeteners</li>
+          <li>▸ One-bowl cakes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- popular categories + latest articles (cards) -->
+  <div class="section-label">popular categories</div>
+  <div class="card-grid">
+    <div class="card"><div class="card-cat">category</div><div class="card-title">Bread</div><div class="card-excerpt">Sourdough, ciabatta, focaccia, and rye — all the fundamentals.</div></div>
+    <div class="card"><div class="card-cat">category</div><div class="card-title">Pastry</div><div class="card-excerpt">Croissants, tarts, choux, and laminated dough mastery.</div></div>
+    <div class="card"><div class="card-cat">category</div><div class="card-title">Savory</div><div class="card-excerpt">Stews, braises, roasting, and umami-packed mains.</div></div>
+    <div class="card"><div class="card-cat">category</div><div class="card-title">Ferments</div><div class="card-excerpt">Kombucha, kimchi, pickles, and cultured dairy.</div></div>
+  </div>
+
+  <div class="section-label">latest articles <small>fresh from the oven</small></div>
+  <div class="card-grid">
+    <div class="card"><div class="card-cat">technique</div><div class="card-title">Folding vs. kneading</div><div class="card-excerpt">How gluten develops and why both matter.</div><div class="card-meta">4h ago</div></div>
+    <div class="card"><div class="card-cat">recipe</div><div class="card-title">Rye & caraway loaf</div><div class="card-excerpt">A dense, fragrant bread for sandwiches.</div><div class="card-meta">8h ago</div></div>
+    <div class="card"><div class="card-cat">science</div><div class="card-title">Starch retrogradation</div><div class="card-excerpt">Why bread stales — and how to reverse it.</div><div class="card-meta">1d ago</div></div>
+  </div>
+
+  <!-- in-depth tutorial + comparison table (unique layout) -->
+  <div class="two-col" style="margin-top: 0.5rem;">
+    <div class="article-block">
+      <h2>In-depth: sourdough vs. commercial yeast</h2>
+      <p>We compare flavor, timeline, nutrition, and handling. Sourdough offers complexity; commercial yeast gives consistency. But the gap narrows with technique.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Feature</th><th>Sourdough</th><th>Commercial yeast</th></tr>
+          <tr><td>Flavor depth</td><td>★★★★★</td><td>★★☆☆☆</td></tr>
+          <tr><td>Fermentation time</td><td>6–24h</td><td>1–3h</td></tr>
+          <tr><td>Nutritional profile</td><td>higher bioavailable minerals</td><td>standard</td></tr>
+          <tr><td>Handling</td><td>requires practice</td><td>forgiving</td></tr>
+        </table>
+      </div>
+      <h3>Common mistakes</h3>
+      <ul>
+        <li>Underproofing sourdough — leads to dense crumb.</li>
+        <li>Overproofing with commercial yeast — off-flavors.</li>
+        <li>Ignoring dough temperature.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="sidebar-box">
+        <h3>📘 resource hub</h3>
+        <ul>
+          <li>▸ Baker’s glossary</li>
+          <li>▸ Conversion charts</li>
+          <li>▸ Equipment guides</li>
+          <li>▸ Video tutorials (coming)</li>
+        </ul>
+      </div>
+      <!-- FAQ snippet -->
+      <div class="sidebar-box" style="background: #e8ddd3;">
+        <h3>❓ frequently asked</h3>
+        <div class="faq-item"><strong>Can I use whole wheat?</strong><br> Yes, but adjust hydration and resting time.</div>
+        <div class="faq-item"><strong>Why is my bread dense?</strong><br> Likely underproofed or low hydration.</div>
+        <div class="faq-item"><strong>How to store sourdough?</strong><br> Cool, in a bread bag or wrapped.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- newsletter -->
+  <div class="newsletter" style="margin: 2.2rem 0 0.5rem;">
+    <h3 style="font-family: 'Instrument Serif', serif;">join the oven community</h3>
+    <p style="color: #d6cbc3; max-width: 480px;">Weekly recipes, baking science, and seasonal menus — no spam, just quality.</p>
+    <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+      <input type="email" placeholder="your email" style="flex:1; min-width: 180px;">
+      <button>subscribe</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="footer">
+    <span>© 2026 Crystal Oven Tales · crafted with care</span>
+    <span style="display: flex; gap: 1.2rem;">
+      <a href="#">privacy</a>
+      <a href="#">contact</a>
+      <a href="#">discover</a>
+    </span>
+  </div>
+
+  <!-- only 4 images used: hero, 2 featured, category (reused as placeholder) – minimal visuals -->
+</div>
+</body>
+</html>
